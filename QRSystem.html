@@ -1,409 +1,1991 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#05100a" />
-<title>Amit Creation – One QR System | Apne Business ko Digital Banayein</title>
-<meta name="description" content="Ek QR Code jisse customer aapke WhatsApp, Instagram, Google Review aur Website se judega. Sirf ₹69/month mein." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d110e">
+  <title>QRConnect — Smart QR Card System for Businesses</title>
 
-<style>
-  /* === GLOBAL & THEME VARIABLES === */
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  
-  :root {
-    /* Premium Green Theme */
-    --bg: #05100a;           /* Deep dark green/black */
-    --bg-card: #0a1c12;      /* Slightly lighter green for cards */
-    --bg-card2: #112a1c;     /* Hover states */
-    --line: #1f402c;         /* Greenish borders */
-    --text: #f3f4f6;
-    --muted: #9ca3af;
-    
-    /* Brand Colors */
-    --brand: #10b981;        /* Emerald Green */
-    --brand-light: #34d399;  
-    --brand-glow: rgba(16, 185, 129, 0.25);
-    --wa: #25d366;
-    --grad-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
-    --grad-brand: linear-gradient(135deg, #10b981, #059669);
-  }
+  <style>
+    :root {
+      --bg: #0d110e;
+      --bg-glow: #152b19;
+      --surface: rgba(24, 30, 26, 0.72);
+      --surface-solid: #161b18;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-green: rgba(53, 212, 66, 0.35);
+      --text: #f3f6f4;
+      --muted: #939e96;
+      --neon: #35d442;
+      --neon-bright: #4be858;
+      --neon-dark: #166522;
+    }
 
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    padding-bottom: 80px; /* For sticky bar */
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
 
-  /* === HEADER === */
-  header { 
-    padding: 20px 0; border-bottom: 1px solid var(--line); 
-    background: rgba(5, 16, 10, 0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 90;
-  }
-  .header-inner { display: flex; justify-content: space-between; align-items: center; }
-  .logo-text { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
-  .logo-text span { color: var(--brand-light); }
-  .logo-sub { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
-  .header-btn {
-    display: none; background: var(--bg-card2); border: 1px solid var(--line); color: var(--text);
-    padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.3s;
-  }
-  .header-btn:hover { border-color: var(--brand); color: var(--brand); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 80% 14%, rgba(53, 212, 66, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 15% 48%, rgba(34, 197, 94, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 78%, rgba(53, 212, 66, 0.14) 0%, transparent 45%);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+      position: relative;
+    }
 
-  /* === HERO SECTION (Responsive Grid) === */
-  .hero { padding: 60px 0; position: relative; }
-  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
-  
-  .hero-content { text-align: center; }
-  .badge-top {
-    display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
-    background: rgba(16, 185, 129, 0.1); color: var(--brand-light); border: 1px solid rgba(16, 185, 129, 0.3); margin-bottom: 20px;
-  }
-  h1 { font-size: 38px; line-height: 1.2; margin-bottom: 16px; font-weight: 800; }
-  h1 span { 
-    background: linear-gradient(135deg, var(--brand-light), #059669); 
-    -webkit-background-clip: text; color: transparent; 
-  }
-  .hero-content p { font-size: 16px; color: var(--muted); max-width: 600px; margin: 0 auto 30px; }
-  
-  .cta-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: var(--grad-brand); color: #fff; font-weight: 800; font-size: 16px;
-    padding: 16px 32px; border-radius: 12px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 10px 25px var(--brand-glow); width: 100%; max-width: 300px;
-  }
-  .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px var(--brand-glow); }
+    a, button {
+      font-family: inherit;
+      color: inherit;
+      text-decoration: none;
+    }
 
-  /* Hero Image / QR Mockup (Desktop only layout support) */
-  .hero-visual { display: flex; justify-content: center; align-items: center; }
-  .qr-mockup {
-    width: 280px; height: 380px; background: var(--bg-card); border: 2px solid var(--line);
-    border-radius: 30px; padding: 20px; display: flex; flex-direction: column; align-items: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(16, 185, 129, 0.05);
-    position: relative; animation: float 4s ease-in-out infinite;
-  }
-  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-  .qr-mockup::before {
-    content: 'SCAN ME'; position: absolute; top: -12px; background: var(--brand); color: #000;
-    font-size: 10px; font-weight: 800; padding: 4px 12px; border-radius: 10px; letter-spacing: 1px;
-  }
-  .qr-box {
-    width: 180px; height: 180px; background: #fff; border-radius: 16px; margin-top: 30px;
-    display: grid; place-items: center; border: 8px solid var(--brand-light);
-  }
-  .qr-box img { width: 100%; height: 100%; object-fit: contain; opacity: 0.8; }
-  .qr-lines { width: 80%; height: 10px; background: var(--bg-card2); border-radius: 5px; margin-top: 20px; }
-  .qr-lines.short { width: 50%; }
+    /* Flowing decorative background curve & 4-point sparkles */
+    .bg-ribbon {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-  /* === PROBLEM / SOLUTION === */
-  .compare-section { padding: 60px 0; }
-  .compare-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 30px; }
-  .comp-card { background: var(--bg-card); border: 1px solid var(--line); padding: 30px; border-radius: 20px; }
-  .comp-card.bad { border-color: rgba(239, 68, 68, 0.3); }
-  .comp-card.good { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.05); box-shadow: 0 10px 30px rgba(16,185,129,0.05); }
-  .comp-card h3 { font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
-  .comp-card.bad h3 { color: #ef4444; }
-  .comp-card.good h3 { color: var(--brand-light); }
-  .comp-card ul { list-style: none; font-size: 14px; color: var(--muted); }
-  .comp-card li { margin-bottom: 12px; display: flex; gap: 8px; }
-  
-  /* === FEATURES === */
-  .features { padding: 80px 0; background: var(--bg-card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
-  .section-title { font-size: 28px; margin-bottom: 40px; font-weight: 800; }
-  .features-grid { display: grid; grid-template-columns: 1fr; gap: 20px; text-align: left; }
-  .feature-card { background: var(--bg); padding: 30px; border-radius: 20px; border: 1px solid var(--line); transition: 0.3s; }
-  .feature-card:hover { border-color: var(--brand); transform: translateY(-5px); }
-  .feature-card .icon { font-size: 32px; margin-bottom: 15px; display: block; }
-  .feature-card h3 { font-size: 18px; margin-bottom: 10px; color: var(--brand-light); }
-  .feature-card p { font-size: 14px; color: var(--muted); }
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
 
-  /* === PRICING === */
-  .pricing { padding: 80px 0; text-align: center; }
-  .price-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 40px; max-width: 800px; margin-inline: auto; }
-  .price-card {
-    background: var(--bg-card); border: 1px solid var(--line); border-radius: 24px; padding: 40px 30px;
-    position: relative; display: flex; flex-direction: column; transition: 0.3s;
-  }
-  .price-card.popular { 
-    border-color: var(--brand); 
-    background: linear-gradient(180deg, rgba(16,185,129,0.08) 0%, var(--bg-card) 100%); 
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-  }
-  .pop-badge {
-    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-    background: var(--grad-gold); color: #000; font-size: 12px; font-weight: 800; padding: 6px 16px; border-radius: 12px;
-    text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
-  }
-  .price-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
-  .price-amount { font-size: 48px; font-weight: 800; margin-bottom: 25px; }
-  .price-amount span { font-size: 16px; color: var(--muted); font-weight: 400; }
-  .price-features { list-style: none; text-align: left; margin-bottom: 30px; flex-grow: 1; }
-  .price-features li { font-size: 15px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: var(--text); }
-  .price-features li::before { content: '✅'; font-size: 16px; }
-  .btn-buy { display: block; width: 100%; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 16px; transition: 0.2s; }
-  .btn-buy.outline { background: transparent; border: 2px solid var(--line); color: var(--text); }
-  .btn-buy.outline:hover { border-color: var(--brand); color: var(--brand); }
-  .btn-buy.solid { background: var(--grad-brand); color: #fff; border: none; box-shadow: 0 8px 20px var(--brand-glow); }
-  .btn-buy.solid:hover { transform: translateY(-2px); box-shadow: 0 12px 25px var(--brand-glow); }
+    @media (min-width: 640px) {
+      .wrap {
+        padding: 0 24px;
+      }
+    }
 
-  /* === HOW IT WORKS === */
-  .steps { padding: 60px 0 80px; text-align: center; }
-  .step-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
-  .step-card { position: relative; padding: 20px; background: var(--bg-card); border-radius: 20px; border: 1px solid var(--line); }
-  .step-num {
-    width: 50px; height: 50px; background: var(--bg-card2); border: 2px solid var(--brand); color: var(--brand-light);
-    border-radius: 50%; display: grid; place-items: center; font-weight: 800; margin: 0 auto 20px; font-size: 22px;
-    box-shadow: 0 0 15px var(--brand-glow);
-  }
-  .step-card h4 { font-size: 18px; margin-bottom: 10px; }
-  .step-card p { font-size: 14px; color: var(--muted); }
+    /* ═══════════════════════════════════════════════════
+       TOP NAVIGATION (MINIMAL DARK + PILL BUTTONS)
+       ═══════════════════════════════════════════════════ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 17, 14, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 0 14px;
+    }
 
-  /* === FOOTER & CONTACT === */
-  .footer-cta { background: linear-gradient(180deg, var(--bg) 0%, #020604 100%); padding: 80px 20px 40px; text-align: center; border-top: 1px solid var(--line); }
-  .footer-cta h2 { font-size: 32px; margin-bottom: 15px; }
-  .footer-cta p { color: var(--muted); margin-bottom: 35px; font-size: 16px; }
-  .contact-btns { display: flex; flex-direction: column; gap: 15px; max-width: 350px; margin: 0 auto 50px; }
-  .btn-wa { background: var(--wa); color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2); }
-  .btn-call { background: var(--bg-card2); color: var(--text); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; }
-  
-  .brand-info { border-top: 1px solid var(--line); padding-top: 40px; font-size: 15px; color: var(--muted); }
-  .brand-info strong { color: var(--text); font-size: 18px; display: block; margin-bottom: 5px; letter-spacing: 1px; }
-  .brand-links { margin-top: 15px; display: flex; justify-content: center; gap: 20px; }
-  .brand-links a { color: var(--brand-light); text-decoration: none; font-size: 14px; font-weight: 600; }
-  .brand-links a:hover { text-decoration: underline; }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-  /* === STICKY BOTTOM BAR === */
-  .sticky-bottom {
-    position: fixed; bottom: 0; left: 0; right: 0; background: rgba(5, 16, 10, 0.95);
-    backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 12px 20px;
-    display: flex; justify-content: space-between; align-items: center; z-index: 100;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom));
-  }
-  .sticky-bottom span { font-size: 14px; font-weight: 600; }
-  .sticky-bottom a {
-    background: var(--grad-gold); color: #000; padding: 12px 24px; border-radius: 10px;
-    text-decoration: none; font-weight: 800; font-size: 15px; box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
-  }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+    }
 
-  /* === MEDIA QUERIES (TABLET & DESKTOP) === */
-  @media (min-width: 768px) {
-    .compare-grid { grid-template-columns: 1fr 1fr; }
-    .features-grid { grid-template-columns: 1fr 1fr; }
-    .price-grid { grid-template-columns: 1fr 1fr; }
-    .step-grid { grid-template-columns: repeat(3, 1fr); }
-    .contact-btns { flex-direction: row; max-width: 100%; justify-content: center; }
-    .btn-wa, .btn-call { flex: 1; max-width: 250px; }
-  }
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--neon);
+      color: #071209;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      box-shadow: 0 0 16px rgba(53, 212, 66, 0.45);
+    }
 
-  @media (min-width: 992px) {
-    .header-btn { display: block; }
-    .hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 60px; text-align: left; }
-    .hero-content { text-align: left; }
-    .hero-content p { margin-left: 0; }
-    .cta-btn { width: auto; }
-    .features-grid { grid-template-columns: repeat(4, 1fr); }
-    .price-grid { gap: 40px; }
-    .price-card.popular { transform: scale(1.05); }
-    .footer-cta .container { display: flex; justify-content: space-between; text-align: left; align-items: center; }
-    .contact-btns { flex-direction: row; margin: 0; }
-    .brand-info { border-top: none; padding-top: 0; text-align: right; border-left: 1px solid var(--line); padding-left: 40px; }
-    .brand-links { justify-content: flex-end; }
-    
-    /* Adjust sticky bar for desktop */
-    .sticky-bottom { max-width: 1200px; margin: 0 auto; border-radius: 16px 16px 0 0; border: 1px solid var(--line); border-bottom: none; }
-  }
-</style>
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Language Toggle Pill */
+    .lang-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--neon);
+      color: #071209;
+    }
+
+    .nav-contact-pill {
+      display: none;
+      border: 1px solid var(--neon);
+      color: var(--neon);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-contact-pill:hover {
+      background: var(--neon);
+      color: #071209;
+    }
+
+    @media (min-width: 540px) {
+      .nav-contact-pill {
+        display: inline-flex;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HERO SECTION (TILTED GLASSMORPHIC QR CARD + NEON CIRCLE)
+       ═══════════════════════════════════════════════════ */
+    .hero {
+      padding: 28px 0 36px;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 48px 0 44px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 36px;
+      }
+    }
+
+    .hero-h1 {
+      font-size: clamp(27px, 7.6vw, 50px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      margin-bottom: 16px;
+      color: var(--text);
+      word-wrap: break-word;
+    }
+
+    /* Hand-drawn green oval highlight around key phrase */
+    .circle-word {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      padding: 0 4px;
+    }
+
+    .circle-word svg {
+      position: absolute;
+      left: -4px;
+      top: -5px;
+      width: calc(100% + 8px);
+      height: calc(100% + 12px);
+      pointer-events: none;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 22px;
+      line-height: 1.65;
+    }
+
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--neon);
+      color: #071209;
+      font-weight: 800;
+      font-size: 13.5px;
+      min-height: 46px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 8px 26px rgba(53, 212, 66, 0.35);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    @media (max-width: 480px) {
+      .hero .btn-neon {
+        width: 100%;
+      }
+    }
+
+    .btn-neon:hover {
+      background: var(--neon-bright);
+    }
+
+    .btn-neon:active {
+      transform: scale(0.97);
+    }
+
+    /* Avatar social proof row */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .av {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      background: #1f2922;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      margin-left: -10px;
+    }
+
+    .av:first-child {
+      margin-left: 0;
+    }
+
+    .proof-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .proof-text span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* RIGHT VISUAL: 3D COUNTER ACRYLIC QR + NFC STANDEE */
+    .card-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 310px;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .neon-orb {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #4be858, #199426);
+      right: 10%;
+      bottom: 10%;
+      z-index: 1;
+      box-shadow: 0 0 60px rgba(53, 212, 66, 0.32);
+    }
+
+    .standee-unit {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: none;
+      transition: transform 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      .card-stage {
+        min-height: 350px;
+      }
+      .neon-orb {
+        width: 220px;
+        height: 220px;
+      }
+      .standee-unit {
+        transform: perspective(900px) rotateY(-10deg) rotateX(4deg);
+      }
+      .standee-unit:hover {
+        transform: perspective(900px) rotateY(-2deg) rotateX(1deg) translateY(-4px);
+      }
+    }
+
+    .acrylic-plate {
+      width: 216px;
+      max-width: 86vw;
+      border-radius: 22px 22px 10px 10px;
+      padding: 16px 14px 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(53, 212, 66, 0.14) 55%, rgba(16, 24, 18, 0.85) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 400px) {
+      .acrylic-plate {
+        width: 228px;
+        padding: 18px 16px 20px;
+      }
+    }
+    .standee-pedestal {
+      width: 234px;
+      max-width: 92vw;
+      height: 24px;
+      margin-top: -2px;
+      border-radius: 8px 8px 14px 14px;
+      background: linear-gradient(180deg, #27322a 0%, #101512 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 2px solid var(--neon);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--neon);
+    }
+
+    @media (min-width: 400px) {
+      .standee-pedestal {
+        width: 248px;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       4-COLUMN GLASS STATS BAR (LIKE REFERENCE)
+       ═══════════════════════════════════════════════════ */
+    .stats-bar {
+      background: rgba(26, 33, 28, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      text-align: center;
+      margin: 8px 0 28px;
+    }
+
+    @media (min-width: 720px) {
+      .stats-bar {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 28px 24px;
+        margin: 12px 0 42px;
+      }
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .stat-num {
+        font-size: 28px;
+      }
+    }
+
+    .stat-cap {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--neon);
+    }
+
+    /* Category Ticker Strip */
+    .niche-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      padding: 6px 4px 36px;
+      opacity: 0.6;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .niche-strip {
+        justify-content: space-between;
+        font-size: 15px;
+        padding: 10px 8px 48px;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       "WHAT DO WE OFFER?" 3-COLUMN HORIZONTAL ROW
+       ═══════════════════════════════════════════════════ */
+    .offer-sec {
+      padding: 28px 0 56px;
+    }
+
+    .center-h2 {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 36px;
+      letter-spacing: -0.4px;
+    }
+
+    @media (min-width: 640px) {
+      .center-h2 {
+        font-size: 32px;
+      }
+    }
+
+    .offer-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .offer-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+    }
+
+    .offer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .offer-sq-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      color: var(--neon);
+    }
+
+    .offer-item h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .offer-item p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       STACKED 3-LAYER CARDS + INTERACTIVE QR SIMULATOR
+       ═══════════════════════════════════════════════════ */
+    .stack-sec {
+      padding: 28px 0 44px;
+    }
+
+    @media (min-width: 640px) {
+      .stack-sec {
+        padding: 44px 0 60px;
+      }
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .stack-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 44px;
+      }
+    }
+
+    .stack-h2 {
+      font-size: clamp(24px, 6.4vw, 38px);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .stack-p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 430px;
+    }
+
+    /* Niche switcher pills */
+    .demo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .demo-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .demo-pill.active {
+      background: rgba(53, 212, 66, 0.16);
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+
+    /* 3-LAYERED PERSPECTIVE CARD STACK (Exact Reference Style) */
+    .layers-wrap {
+      position: relative;
+      height: 285px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .layer-card {
+      position: absolute;
+      width: min(260px, 82vw);
+      height: 152px;
+      border-radius: 16px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease;
+    }
+
+    @media (min-width: 420px) {
+      .layers-wrap {
+        height: 330px;
+      }
+      .layer-card {
+        width: 290px;
+        height: 175px;
+        border-radius: 18px;
+        padding: 16px 18px;
+      }
+    }
+
+    /* Bottom White Card (Customer Mobile Page) */
+    .layer-white {
+      background: #f8fafc;
+      color: #0f172a;
+      transform: translateY(52px) perspective(650px) rotateX(26deg) rotateZ(-6deg);
+      z-index: 1;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Middle Neon Green Card (1-Tap Scan Link) */
+    .layer-green {
+      background: linear-gradient(135deg, #35d442, #22a830);
+      color: #061308;
+      transform: translateY(0px) perspective(650px) rotateX(26deg) rotateZ(-6deg);
+      z-index: 2;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Top Frosted Glass Card (Counter QR Standee) */
+    .layer-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      transform: translateY(-52px) perspective(650px) rotateX(26deg) rotateZ(-6deg);
+      z-index: 3;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (min-width: 420px) {
+      .layer-white {
+        transform: translateY(62px) perspective(650px) rotateX(28deg) rotateZ(-8deg);
+      }
+      .layer-green {
+        transform: translateY(0px) perspective(650px) rotateX(28deg) rotateZ(-8deg);
+      }
+      .layer-glass {
+        transform: translateY(-62px) perspective(650px) rotateX(28deg) rotateZ(-8deg);
+      }
+      .layers-wrap:hover .layer-glass {
+        transform: translateY(-76px) perspective(650px) rotateX(22deg) rotateZ(-5deg);
+      }
+      .layers-wrap:hover .layer-white {
+        transform: translateY(76px) perspective(650px) rotateX(22deg) rotateZ(-5deg);
+      }
+    }
+
+    .l-tag {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.75;
+    }
+
+    .l-main {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .l-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       LIVE DIGITAL QR PHONE PREVIEW ("KAISA DIKHEGA AAPKA DIGITAL QR?")
+       ═══════════════════════════════════════════════════ */
+    .preview-sec {
+      padding: 24px 0 44px;
+    }
+
+    .preview-box {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-green);
+      border-radius: 22px;
+      padding: 22px 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .preview-box {
+        grid-template-columns: 1.05fr 0.95fr;
+        padding: 36px 34px;
+        border-radius: 26px;
+      }
+    }
+
+    .preview-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-badge {
+      align-self: flex-start;
+      background: rgba(53, 212, 66, 0.14);
+      border: 1px solid rgba(53, 212, 66, 0.4);
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .preview-features-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 400px) {
+      .preview-features-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .pf-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Realistic Mobile Screen Mockup */
+    .phone-frame {
+      width: 100%;
+      max-width: 288px;
+      margin: 0 auto;
+      background: #0b1220;
+      border: 3px solid #2b3830;
+      border-radius: 30px;
+      padding: 11px 11px 15px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(53, 212, 66, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .stack-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+    }
+
+    .stack-h2 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .stack-h2 {
+        font-size: 38px;
+      }
+    }
+
+    .stack-p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 430px;
+    }
+
+    /* Niche switcher pills */
+    .demo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .demo-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .demo-pill.active {
+      background: rgba(53, 212, 66, 0.16);
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+
+    /* 3-LAYERED PERSPECTIVE CARD STACK (Exact Reference Style) */
+    .layers-wrap {
+      position: relative;
+      height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .layer-card {
+      position: absolute;
+      width: 290px;
+      height: 175px;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease;
+    }
+
+    /* Bottom White Card (Customer Mobile Page) */
+    .layer-white {
+      background: #f8fafc;
+      color: #0f172a;
+      transform: translateY(62px) perspective(650px) rotateX(28deg) rotateZ(-8deg);
+      z-index: 1;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Middle Neon Green Card (1-Tap Scan Link) */
+    .layer-green {
+      background: linear-gradient(135deg, #35d442, #22a830);
+      color: #061308;
+      transform: translateY(0px) perspective(650px) rotateX(28deg) rotateZ(-8deg);
+      z-index: 2;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Top Frosted Glass Card (Counter QR Standee) */
+    .layer-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      transform: translateY(-62px) perspective(650px) rotateX(28deg) rotateZ(-8deg);
+      z-index: 3;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .layers-wrap:hover .layer-glass {
+      transform: translateY(-76px) perspective(650px) rotateX(22deg) rotateZ(-5deg);
+    }
+    .layers-wrap:hover .layer-white {
+      transform: translateY(76px) perspective(650px) rotateX(22deg) rotateZ(-5deg);
+    }
+
+    .l-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.75;
+    }
+
+    .l-main {
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .l-sub {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       LIVE DIGITAL QR PHONE PREVIEW ("KAISA DIKHEGA AAPKA DIGITAL QR?")
+       ═══════════════════════════════════════════════════ */
+    .preview-sec {
+      padding: 36px 0 56px;
+    }
+
+    .preview-box {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-green);
+      border-radius: 26px;
+      padding: 28px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .preview-box {
+        grid-template-columns: 1.05fr 0.95fr;
+        padding: 36px 34px;
+      }
+    }
+
+    .preview-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-badge {
+      align-self: flex-start;
+      background: rgba(53, 212, 66, 0.14);
+      border: 1px solid rgba(53, 212, 66, 0.4);
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .preview-features-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .pf-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Realistic Mobile Screen Mockup */
+    .phone-frame {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      background: #0b1220;
+      border: 3px solid #2b3830;
+      border-radius: 32px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(53, 212, 66, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phone-notch {
+      width: 84px;
+      height: 14px;
+      background: #050806;
+      border-radius: 999px;
+      margin: 0 auto 2px;
+    }
+
+    .pm-hero {
+      background: linear-gradient(180deg, #16213a 0%, #101a2e 100%);
+      border: 1px solid #28364f;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .pm-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1d2b49;
+      border: 1.5px solid #fbbf24;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin: 0 auto 6px;
+    }
+
+    .pm-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1.2;
+    }
+
+    .pm-sub {
+      font-size: 10px;
+      color: #93a3c2;
+      margin-top: 2px;
+    }
+
+    .pm-offer-pill {
+      background: linear-gradient(90deg, #1d2b49, #2f261b);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pm-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pm-link {
+      background: #16213a;
+      border: 1px solid #28364f;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e9eefb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pm-grid-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pm-tile {
+      background: #16213a;
+      border: 1px solid #28364f;
+      border-radius: 9px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #e9eefb;
+    }
+
+    .pm-footer-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .pm-cta-gold {
+      flex: 1;
+      background: #fbbf24;
+      color: #0b1220;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 7px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .pm-cta-wa {
+      flex: 1;
+      background: #25d366;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 7px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       PRICING & DIRECT WHATSAPP ORDER
+       ═══════════════════════════════════════════════════ */
+    .pricing-sec {
+      padding: 44px 0 56px;
+    }
+
+    .plans-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 820px) {
+      .plans-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .plan-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .plan-card.best {
+      border: 1.5px solid var(--neon);
+      background: linear-gradient(180deg, rgba(53, 212, 66, 0.12) 0%, rgba(22, 27, 24, 0.85) 55%);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -11px;
+      right: 20px;
+      background: var(--neon);
+      color: #071209;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .plan-price {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--neon);
+      margin: 8px 0 4px;
+    }
+
+    .plan-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text);
+      margin: 16px 0 22px;
+      flex: 1;
+    }
+
+    .plan-ul li {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-ghost-pill {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-ghost-pill:hover {
+      border-color: var(--neon);
+    }
+
+    /* Order Form Box */
+    .order-box {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-green);
+      border-radius: 22px;
+      padding: 22px 16px;
+    }
+
+    @media (min-width: 480px) {
+      .order-box {
+        border-radius: 24px;
+        padding: 28px 24px;
+      }
+    }
+
+    .f-group {
+      margin-bottom: 14px;
+    }
+
+    .f-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .f-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(10, 14, 11, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .f-input:focus {
+      outline: none;
+      border-color: var(--neon);
+    }
+
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Sticky Bottom Mobile CTA */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(13, 17, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-dock-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+  </style>
 </head>
 <body>
 
-  <header>
-    <div class="container header-inner">
-      <div>
-        <div class="logo-text">AMIT <span>CREATION</span></div>
-        <div class="logo-sub">SMM | Grow Business | Website Design</div>
+  <!-- FLOWING CURVED LINE & 4-POINT SPARKLES (MATCHING REFERENCE) -->
+  <svg class="bg-ribbon" viewBox="0 0 1200 2200" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M 880,0 C 920,260 1120,520 960,720 C 740,940 -80,820 40,1180 C 160,1520 1160,1440 1060,1840 C 1000,2040 620,2140 420,2200"
+      fill="none"
+      stroke="rgba(53, 212, 66, 0.32)"
+      stroke-width="1.8"
+    />
+    <!-- 4-Point Sparkle Stars -->
+    <path d="M840 175 L844 186 L855 190 L844 194 L840 205 L836 194 L825 190 L836 186 Z" fill="#35d442"/>
+    <path d="M390 430 L394 441 L405 445 L394 449 L390 460 L386 449 L375 445 L386 441 Z" fill="#35d442"/>
+    <path d="M860 675 L863 683 L871 686 L863 689 L860 697 L857 689 L849 686 L857 683 Z" fill="#35d442"/>
+    <path d="M635 1130 L639 1141 L650 1145 L639 1149 L635 1160 L631 1149 L620 1145 L631 1141 Z" fill="#35d442"/>
+    <path d="M1010 1560 L1015 1573 L1028 1578 L1015 1583 L1010 1596 L1005 1583 L992 1578 L1005 1573 Z" fill="#35d442"/>
+    <path d="M110 1830 L114 1841 L125 1845 L114 1849 L110 1860 L106 1849 L95 1845 L106 1841 Z" fill="#35d442"/>
+  </svg>
+
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">Q</span>
+        <span>QRConnect</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#offers" data-i18n="navWhy">Why Us</a>
+        <a href="#howItWorks" data-i18n="navHow">How It Works</a>
+        <a href="#liveDemoSec" data-i18n="navDemo">Live Preview</a>
+        <a href="#pricing" data-i18n="navPrice">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Hindi / English Toggle -->
+        <div class="lang-pill" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="hi">हिंदी</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#orderBox" class="nav-contact-pill" data-i18n="navBtn">Order Now</a>
       </div>
-      <a href="#pricing" class="header-btn">View Pricing</a>
     </div>
   </header>
 
-  <section class="hero container">
-    <div class="hero-grid">
-      <!-- Left Side Content -->
-      <div class="hero-content">
-        <div class="badge-top">🚀 India's Smartest Business Tool</div>
-        <h1>Ek QR Code, <br><span>Saare Connections!</span></h1>
-        <p>Apne customers ko har jagah bhejna band karein. Ek hi QR scan karke wo aapke <b>WhatsApp, Instagram, Google Reviews</b> aur Website se seedha jud sakein.</p>
-        <a href="#pricing" class="cta-btn">Abhi Sirf ₹69/mo Mein Shuru Karein</a>
-      </div>
-      
-      <!-- Right Side Visual (Mockup) -->
-      <div class="hero-visual">
-        <div class="qr-mockup">
-          <div class="qr-box">
-            <!-- QR Code SVG Placeholder -->
-            <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-              <rect width="100%" height="100%" fill="#fff"/>
-              <path d="M10 10h25v25H10zM15 15h15v15H15zM65 10h25v25H65zM70 15h15v15H70zM10 65h25v25H10zM15 70h15v15H15zM45 45h10v10H45z" fill="#000"/>
-              <path d="M45 10h10v25H45zM10 45h25v10H10zM65 45h25v10H65zM45 65h10v25H45zM65 65h25v25H65zM70 70h15v15H70z" fill="#000"/>
-            </svg>
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 class="hero-h1" data-i18n-html="heroH1">
+            Apni Dukaan Ke Liye <span class="circle-word">QR + NFC Standee<svg viewBox="0 0 240 74" fill="none"><ellipse cx="120" cy="37" rx="114" ry="30" stroke="#35d442" stroke-width="2.5" transform="rotate(-2 120 37)"/><path d="M16 54 C75 68 175 66 226 52" stroke="#35d442" stroke-width="2" stroke-linecap="round"/></svg></span> Banwayein
+          </h1>
+          <p class="hero-sub" data-i18n="heroDesc">
+            Purane paper visiting card chhodo. Counter par ek Smart Acrylic QR + NFC Standee rakhein — customer phone tap ya scan karte hi aapke WhatsApp, Google Review, Live Offers aur Location se jud jayega.
+          </p>
+
+          <a href="#orderBox" class="btn-neon">
+            <span data-i18n="heroCta">Apna QR + NFC Standee Banwayein</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <div class="social-proof">
+            <div class="avatars" aria-hidden="true">
+              <span class="av">🏪</span>
+              <span class="av">📺</span>
+              <span class="av">💇‍♂️</span>
+            </div>
+            <div class="proof-text">
+              <strong>500+ Shops</strong>
+              <span data-i18n="proofSub">Apne counter par Smart QR + NFC use kar rahe hain</span>
+            </div>
           </div>
-          <div class="qr-lines"></div>
-          <div class="qr-lines short"></div>
+        </div>
+
+        <!-- FLOATING 3D COUNTER ACRYLIC QR + NFC STANDEE -->
+        <div class="card-stage">
+          <div class="neon-orb" aria-hidden="true"></div>
+          <div class="standee-unit">
+            <div class="acrylic-plate">
+              <div class="standee-badges">
+                <span class="nfc-chip-badge">📡 NFC TAP</span>
+                <span class="nfc-chip-badge">📷 QR SCAN</span>
+              </div>
+
+              <div class="standee-shop-lbl" data-i18n="cardShop">AAPKI DUKAAN KA NAAM</div>
+
+              <div class="standee-qr-frame">
+                <div class="scan-laser" aria-hidden="true"></div>
+                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                  <rect width="100" height="100" fill="#ffffff"/>
+                  <path d="M8,8 h26 v26 h-26 z M13,13 v16 h16 v-16 z M17,17 h8 v8 h-8 z" fill="#0d110e"/>
+                  <path d="M66,8 h26 v26 h-26 z M71,13 v16 h16 v-16 z M75,17 h8 v8 h-8 z" fill="#0d110e"/>
+                  <path d="M8,66 h26 v26 h-26 z M13,71 v16 h16 v-16 z M17,75 h8 v8 h-8 z" fill="#0d110e"/>
+                  <rect x="42" y="12" width="6" height="14" fill="#0d110e"/>
+                  <rect x="52" y="20" width="8" height="8" fill="#0d110e"/>
+                  <rect x="12" y="42" width="16" height="6" fill="#0d110e"/>
+                  <rect x="42" y="42" width="16" height="16" rx="3" fill="#35d442"/>
+                  <rect x="66" y="44" width="10" height="10" fill="#0d110e"/>
+                  <rect x="82" y="44" width="10" height="18" fill="#0d110e"/>
+                  <rect x="44" y="66" width="12" height="12" fill="#0d110e"/>
+                  <rect x="64" y="66" width="14" height="10" fill="#0d110e"/>
+                  <rect x="44" y="82" width="22" height="10" fill="#0d110e"/>
+                  <rect x="74" y="80" width="18" height="12" fill="#0d110e"/>
+                </svg>
+              </div>
+
+              <div class="standee-cta-strip" data-i18n="cardLbl">TAP OR SCAN TO CONNECT</div>
+              <div class="standee-icons-mini">💬 WhatsApp · ⭐ Review · 🪔 Offers</div>
+            </div>
+            <div class="standee-pedestal">SMART QR + NFC STANDEE</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="compare-section container">
-    <h2 class="section-title" style="text-align:center;">Purane Tarike vs One QR System</h2>
-    <div class="compare-grid">
-      <div class="comp-card bad">
-        <h3>❌ Aam Dukaan (Purana Tarika)</h3>
-        <ul>
-          <li>• 4-5 alag-alag QR codes lagane padte hain</li>
-          <li>• Customer ko confuse hota hai kya scan kare</li>
-          <li>• Dukaan ki look kharab lagti hai</li>
-          <li>• Kisi ek platform par customer ka attention nahi jata</li>
-        </ul>
-      </div>
-      <div class="comp-card good">
-        <h3>✅ One QR System (Naya Tarika)</h3>
-        <ul>
-          <li>• Sirf 1 Premium QR Code</li>
-          <li>• Customer khud choose kare (Insta/WhatsApp/Review)</li>
-          <li>• Dukaan ekdum modern aur professional dikhti hai</li>
-          <li>• Direct WhatsApp pe order aur Reviews badhte hain</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="features">
-    <div class="container">
-      <h2 class="section-title">Isme Aisa Kya Khaas Hai?</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <span class="icon">📱</span>
-          <h3>Smart Mobile Page</h3>
-          <p>Aapka apna website jaisa page jo mobile pe super fast load hota hai.</p>
+    <!-- 4-COLUMN GLASS STATS BAR -->
+    <div class="wrap">
+      <div class="stats-bar">
+        <div>
+          <div class="stat-num">1-Sec</div>
+          <div class="stat-cap" data-i18n="st1">Instant Camera Scan</div>
         </div>
-        <div class="feature-card">
-          <span class="icon">💬</span>
-          <h3>WhatsApp Integration</h3>
-          <p>Customer jab bhi button dabaye, seedha aapke WhatsApp pe order/enquiry aaye.</p>
+        <div>
+          <div class="stat-num">0 App</div>
+          <div class="stat-cap" data-i18n="st2">Seedha Browser Me Khule</div>
         </div>
-        <div class="feature-card">
-          <span class="icon">⭐</span>
-          <h3>Google Reviews</h3>
-          <p>Khush customer se 5-star review lene ka sabse aasan tarika.</p>
+        <div>
+          <div class="stat-num">24h</div>
+          <div class="stat-cap" data-i18n="st3">Fast Setup &amp; Delivery</div>
         </div>
-        <div class="feature-card">
-          <span class="icon">🎨</span>
-          <h3>Custom Branding</h3>
-          <p>Aapki dukaan ka naam, logo aur theme color. Ekdum aapke naam pe.</p>
+        <div>
+          <div class="stat-num">10x</div>
+          <div class="stat-cap" data-i18n="st4">Zyada Google Reviews</div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="pricing container" id="pricing">
-    <h2 class="section-title">Sasta, Sundar aur Smart Pricing</h2>
-    <p style="color:var(--muted); font-size:16px; margin-bottom:20px;">Koi hidden charges nahi. Jab chahe band karein.</p>
-    
-    <div class="price-grid">
-      <!-- Monthly Plan -->
-      <div class="price-card">
-        <div class="price-title">Monthly Plan</div>
-        <div class="price-amount">₹69<span>/mo</span></div>
-        <ul class="price-features">
-          <li>Premium One QR Page</li>
-          <li>All Social Links (WA, Insta)</li>
-          <li>Google Review Section</li>
-          <li>Basic Support</li>
-        </ul>
-        <a href="https://wa.me/917970258635?text=Namaste%20Amit%20Creation,%20mujhe%20Monthly%20(%E2%82%B969)%20QR%20System%20chahiye." class="btn-buy outline" target="_blank">Choose Monthly</a>
-      </div>
-
-      <!-- Yearly Plan -->
-      <div class="price-card popular">
-        <div class="pop-badge">Save ₹129</div>
-        <div class="price-title">Yearly Plan</div>
-        <div class="price-amount">₹699<span>/yr</span></div>
-        <ul class="price-features">
-          <li>Sab kuch Monthly plan se</li>
-          <li>Free QR Stand (Print)</li>
-          <li>Product Catalog Add-on</li>
-          <li>Priority Support</li>
-        </ul>
-        <a href="https://wa.me/917970258635?text=Namaste%20Amit%20Creation,%20mujhe%20Yearly%20(%E2%82%B9699)%20QR%20System%20chahiye." class="btn-buy solid" target="_blank">Get Yearly Deal 🚀</a>
+      <!-- BUSINESS NICHES STRIP -->
+      <div class="niche-strip" aria-label="Supported Business Categories">
+        <span>Electronics</span>
+        <span>Salons</span>
+        <span>Clinics</span>
+        <span>Restaurants</span>
+        <span>Showrooms</span>
+        <span>Gyms</span>
       </div>
     </div>
-  </section>
 
-  <section class="steps container">
-    <h2 class="section-title">Kaam Kaise Karta Hai?</h2>
-    <div class="step-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h4>WhatsApp pe Contact Karein</h4>
-        <p>Bas humein message karein aur apni dukaan ki details dein.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h4>Hum Page Banayenge</h4>
-        <p>24 ghante ke andar aapka premium page ready ho jayega.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h4>QR Lagayein & Grow Karein</h4>
-        <p>Hum aapko QR bhejenge. Print karein aur counter pe lagayein!</p>
-      </div>
-    </div>
-  </section>
+    <!-- "WHAT DO WE OFFER?" SECTION -->
+    <section id="offers" class="offer-sec">
+      <div class="wrap">
+        <h2 class="center-h2" data-i18n="offerH2">Ek QR Se Kya-Kya Milega?</h2>
 
-  <!-- FOOTER & CONTACT -->
-  <footer class="footer-cta">
-    <div class="container">
-      <div>
-        <h2>Apne Business ko Upgrade Karein</h2>
-        <p>Aaj hi apna One QR System banwayein.</p>
-        
-        <div class="contact-btns">
-          <a href="https://wa.me/917970258635?text=Hi%20Amit%20Creation,%20mujhe%20apne%20business%20ke%20liye%20One%20QR%20System%20banwana%20hai." class="btn-wa" target="_blank">
-            💬 WhatsApp Us
+        <div class="offer-row">
+          <div class="offer-item">
+            <div class="offer-sq-icon" aria-hidden="true">💬</div>
+            <div>
+              <h3 data-i18n="o1Title">Direct WhatsApp &amp; Call</h3>
+              <p data-i18n="o1Desc">Bina number save kiye customer 1-click me pre-filled message ke saath aapke WhatsApp par aa jayega.</p>
+            </div>
+          </div>
+
+          <div class="offer-item">
+            <div class="offer-sq-icon" aria-hidden="true">⭐</div>
+            <div>
+              <h3 data-i18n="o2Title">5-Star Google Reviews</h3>
+              <p data-i18n="o2Desc">Billing counter par scan karwayein — seedha aapke Google Review box me rating dekar local ranking badhayein.</p>
+            </div>
+          </div>
+
+          <div class="offer-item">
+            <div class="offer-sq-icon" aria-hidden="true">🪔</div>
+            <div>
+              <h3 data-i18n="o3Title">Live Offers &amp; EMI Catalog</h3>
+              <p data-i18n="o3Desc">Chalta hua festival offer banner, products list, 0% EMI options aur live open/close timing ek hi page par.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACKED 3-LAYER CARDS + HOW IT WORKS -->
+    <section id="howItWorks" class="stack-sec">
+      <div class="wrap stack-grid">
+        <div>
+          <h2 class="stack-h2" data-i18n="stackH2">Apni Dukaan Ka Personalized QR System Banwayein.</h2>
+          <p class="stack-p" data-i18n="stackDesc">
+            Kaise kaam karta hai: (1) Counter par Frosted QR Standee rakhein → (2) Customer camera se scan karega → (3) Turant aapka branded Digital Card khul jayega.
+          </p>
+
+          <!-- Category Preview Switcher -->
+          <div class="demo-pills" role="tablist">
+            <button type="button" class="demo-pill active" data-niche="electronics" data-i18n="tElec">📺 Electronics</button>
+            <button type="button" class="demo-pill" data-niche="salon" data-i18n="tSalon">💇‍♂️ Salon</button>
+            <button type="button" class="demo-pill" data-niche="cafe" data-i18n="tCafe">🍕 Cafe / Food</button>
+          </div>
+
+          <a href="#orderBox" class="btn-neon">
+            <span data-i18n="stackBtn">Apna Card Create Karein</span>
+            <span aria-hidden="true">→</span>
           </a>
-          <a href="tel:+919753523477" class="btn-call">
-            📞 Call Now
-          </a>
         </div>
-      </div>
 
-      <div class="brand-info">
-        <strong>AMIT CREATION</strong>
-        SMM | Grow business | website design<br>
-        📍 Dikhoge 🌝 Tabhi Toh Bikega 🌱
-        <div class="brand-links">
-          <a href="https://instagram.com/amit_creation17" target="_blank">📸 @amit_creation17</a>
+        <!-- 3-LAYER STACKED CARDS (GLASS -> NEON GREEN -> WHITE) -->
+        <div class="layers-wrap">
+          <!-- Layer 1 (Top): Frosted Glass Standee -->
+          <div class="layer-card layer-glass">
+            <div class="l-tag" data-i18n="l1Tag">STEP 1 · COUNTER QR + NFC STANDEE</div>
+            <div class="l-main" id="layerShopName">Gulmarg Electronics</div>
+            <div class="l-sub" data-i18n="l1Sub">Tap NFC or Scan Camera (No App)</div>
+          </div>
+
+          <!-- Layer 2 (Middle): Neon Green Instant Connect -->
+          <div class="layer-card layer-green">
+            <div class="l-tag" data-i18n="l2Tag">STEP 2 · 1-SECOND CONNECT</div>
+            <div class="l-main" id="layerOffer">🪔 Diwali Offer: LED TV 25% Off</div>
+            <div class="l-sub" data-i18n="l2Sub">WhatsApp · Insta · Google Review</div>
+          </div>
+
+          <!-- Layer 3 (Bottom): Crisp White Mobile Page -->
+          <div class="layer-card layer-white">
+            <div class="l-tag" style="color:#16a34a" data-i18n="l3Tag">STEP 3 · LIVE CUSTOMER SCREEN</div>
+            <div class="l-main" id="layerProducts">📺 TV · ❄️ AC · 💳 0% EMI</div>
+            <div class="l-sub" style="color:#475569" data-i18n="l3Sub">🟢 Open Now · Directions &amp; Call</div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE DIGITAL QR PREVIEW ("KAISA DIKHEGA AAPKA DIGITAL QR?") -->
+    <section id="liveDemoSec" class="preview-sec">
+      <div class="wrap">
+        <div class="preview-box">
+          <div class="preview-controls">
+            <span class="preview-badge" data-i18n="prevBadge">📱 LIVE MOBILE PREVIEW</span>
+            <h2 class="stack-h2" style="margin-bottom:0;" data-i18n="prevH2">Kaisa Dikhega Aapka Digital QR Page?</h2>
+            <p class="stack-p" style="margin-bottom:4px;" data-i18n="prevDesc">
+              Apni dukaan ka naam niche type karke turant dekhein ki QR scan ya NFC tap karne ke baad customer ke phone me aapka page kaisa khulega:
+            </p>
+
+            <div>
+              <label for="liveShopInput" class="f-label" data-i18n="prevInputLbl">Apni Dukaan Ka Naam Likhein (Live Test):</label>
+              <input id="liveShopInput" type="text" class="f-input" value="Sharma Electronics" placeholder="Type your shop name...">
+            </div>
+
+            <div class="preview-features-list">
+              <div class="pf-chip"><span>🪔</span><span data-i18n="pf1">Chalta Hua Offer Banner</span></div>
+              <div class="pf-chip"><span>💬</span><span data-i18n="pf2">1-Tap WhatsApp Chat</span></div>
+              <div class="pf-chip"><span>⭐</span><span data-i18n="pf3">Google Review Button</span></div>
+              <div class="pf-chip"><span>💳</span><span data-i18n="pf4">Products &amp; 0% EMI</span></div>
+              <div class="pf-chip"><span>🟢</span><span data-i18n="pf5">Live Open/Close Status</span></div>
+              <div class="pf-chip"><span>🗺️</span><span data-i18n="pf6">Google Maps Directions</span></div>
+            </div>
+          </div>
+
+          <!-- Realistic Mobile Screen Preview -->
+          <div>
+            <div class="phone-frame" aria-label="Live Digital Business Card Mobile Screen Preview">
+              <div class="phone-notch"></div>
+
+              <div class="pm-hero">
+                <div class="pm-avatar" id="pmAvatar">📺</div>
+                <div class="pm-title" id="pmShopTitle">Sharma Electronics</div>
+                <div class="pm-sub" id="pmTagline">🙏 Welcome · आपका दिन शुभ हो ☀️</div>
+              </div>
+
+              <div class="pm-offer-pill">
+                <span id="pmOfferText">🪔 Diwali Dhamaka — Flat 25% Off</span>
+                <span>›</span>
+              </div>
+
+              <div class="pm-btn-stack">
+                <div class="pm-link"><span>💬 WhatsApp Par Baat Karein</span><span>›</span></div>
+                <div class="pm-link"><span>📸 Instagram Follow Karein</span><span>›</span></div>
+                <div class="pm-link"><span>⭐ Google Review Dein</span><span>›</span></div>
+              </div>
+
+              <div class="pm-grid-mini" id="pmMiniGrid">
+                <div class="pm-tile">📺 LED TV</div>
+                <div class="pm-tile">❄️ AC</div>
+                <div class="pm-tile">💳 0% EMI</div>
+              </div>
+
+              <div class="pm-footer-bar">
+                <div class="pm-cta-gold">📞 Call</div>
+                <div class="pm-cta-wa">💬 WhatsApp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING & ORDER SECTION -->
+    <section id="pricing" class="pricing-sec">
+      <div class="wrap">
+        <h2 class="center-h2" data-i18n="priceH2">Simple One-Time Packages</h2>
+
+        <div class="plans-row">
+          <div class="plan-card">
+            <h3 data-i18n="p1Title">Digital QR Link</h3>
+            <div class="plan-price">₹499</div>
+            <ul class="plan-ul">
+              <li><span>✓</span><span data-i18n="p1f1">Custom Digital Visiting Card Page</span></li>
+              <li><span>✓</span><span data-i18n="p1f2">WhatsApp, Call, Insta &amp; Google Review</span></li>
+              <li><span>✓</span><span data-i18n="p1f3">Print-Ready HD QR PDF</span></li>
+            </ul>
+            <button type="button" class="btn-ghost-pill select-plan" data-plan="Digital QR Link (₹499)" data-i18n="pickBtn">Select Plan</button>
+          </div>
+
+          <div class="plan-card best">
+            <span class="plan-badge" data-i18n="bestTag">MOST POPULAR</span>
+            <h3 data-i18n="p2Title">Pro Page + QR &amp; NFC Standee</h3>
+            <div class="plan-price">₹999</div>
+            <ul class="plan-ul">
+              <li><span>✓</span><span data-i18n="p2f1">Custom Branded Page + Live Offers Banner</span></li>
+              <li><span>✓</span><span data-i18n="p2f2">Products Grid, EMI &amp; Live Shop Timing</span></li>
+              <li><span>✓</span><span data-i18n="p2f3">1 Premium Counter Acrylic QR + NFC Standee</span></li>
+              <li><span>✓</span><span data-i18n="p2f4">2 Free Offer Updates Included</span></li>
+            </ul>
+            <button type="button" class="btn-neon select-plan" style="width:100%" data-plan="Pro Page + QR & NFC Standee (₹999)" data-i18n="orderBtn">Order Now →</button>
+          </div>
+
+          <div class="plan-card">
+            <h3 data-i18n="p3Title">Showroom VIP Pack</h3>
+            <div class="plan-price">₹1,999</div>
+            <ul class="plan-ul">
+              <li><span>✓</span><span data-i18n="p3f1">Sabhi Pro Features + Logo Setup</span></li>
+              <li><span>✓</span><span data-i18n="p3f2">2 QR+NFC Standees + 5 NFC/QR Door Stickers</span></li>
+              <li><span>✓</span><span data-i18n="p3f3">1 Saal Tak Unlimited Offer Updates</span></li>
+            </ul>
+            <button type="button" class="btn-ghost-pill select-plan" data-plan="Showroom VIP Pack (₹1,999)" data-i18n="pickBtn">Select Plan</button>
+          </div>
+        </div>
+
+        <!-- DIRECT WHATSAPP ORDER FORM -->
+        <div id="orderBox" class="order-box">
+          <h3 style="font-size:22px; font-weight:800; margin-bottom:6px; text-align:center;" data-i18n="formH3">Apna Smart QR Order Karein</h3>
+          <p style="font-size:13px; color:var(--muted); text-align:center; margin-bottom:20px;" data-i18n="formSub">
+            Details bharein aur seedha WhatsApp par order confirm karein
+          </p>
+
+          <form id="qrOrderForm">
+            <div class="f-group">
+              <label for="inShop" class="f-label" data-i18n="lblShop">Dukaan / Business Ka Naam *</label>
+              <input id="inShop" type="text" class="f-input" placeholder="e.g. Sharma Electronics" required>
+            </div>
+            <div class="f-group">
+              <label for="inName" class="f-label" data-i18n="lblName">Aapka Naam *</label>
+              <input id="inName" type="text" class="f-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="f-group">
+              <label for="inCity" class="f-label" data-i18n="lblCity">Sheher / Area *</label>
+              <input id="inCity" type="text" class="f-input" placeholder="e.g. Bhopal / Indore" required>
+            </div>
+            <div class="f-group">
+              <label for="inPlan" class="f-label" data-i18n="lblPlan">Package Chunein</label>
+              <select id="inPlan" class="f-input">
+                <option value="Pro Page + QR & NFC Standee (₹999)">Pro Page + QR &amp; NFC Standee (₹999)</option>
+                <option value="Digital QR Link (₹499)">Digital QR Link (₹499)</option>
+                <option value="Showroom VIP Pack (₹1,999)">Showroom VIP Pack (₹1,999)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-neon" style="width:100%; margin-top:6px;">
+              <span data-i18n="subBtn">💬 WhatsApp Par Order Bhejein</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong style="color:var(--text)">QRConnect</strong> · Smart Counter QR Cards for Modern Businesses</p>
+    <p>© 2026 All Rights Reserved</p>
   </footer>
 
-  <!-- STICKY BOTTOM BAR -->
-  <div class="sticky-bottom">
-    <div>
-      <span style="color:var(--brand-light)">₹69/mo</span><br>
-      <span style="font-size:12px; color:var(--muted)">One QR System</span>
+  <!-- STICKY BOTTOM WHATSAPP CTA -->
+  <div class="bottom-dock">
+    <div class="bottom-dock-inner">
+      <a id="dockWa" href="#" target="_blank" rel="noopener noreferrer" class="btn-neon" style="width:100%;" data-i18n="dockBtn">
+        💬 WhatsApp Par Live Demo &amp; Rate Poochein
+      </a>
     </div>
-    <a href="https://wa.me/917970258635?text=Hi,%20mujhe%20QR%20System%20kharidna%20hai" target="_blank">Buy Now</a>
   </div>
 
+  <script>
+    // ═══════════════════════════════════════════════════════════════
+    // ⚙️ APNA WHATSAPP NUMBER YAHAN DAALEIN (91 ke saath)
+    // ═══════════════════════════════════════════════════════════════
+    const AGENCY_WHATSAPP = "91XXXXXXXXXX";
+
+    const I18N = {
+      hi: {
+        navWhy: "Fayde",
+        navHow: "Kaise Kaam Karega",
+        navDemo: "Live Preview",
+        navPrice: "Pricing",
+        navBtn: "Order Now",
+        heroH1: 'Apni Dukaan Ke Liye <span class="circle-word">QR + NFC Standee<svg viewBox="0 0 240 74" fill="none"><ellipse cx="120" cy="37" rx="114" ry="30" stroke="#35d442" stroke-width="2.5" transform="rotate(-2 120 37)"/><path d="M16 54 C75 68 175 66 226 52" stroke="#35d442" stroke-width="2" stroke-linecap="round"/></svg></span> Banwayein',
+        heroDesc: "Purane paper visiting card chhodo. Counter par ek Smart Acrylic QR + NFC Standee rakhein — customer phone tap ya scan karte hi aapke WhatsApp, Google Review, Live Offers aur Location se jud jayega.",
+        heroCta: "Apna QR + NFC Standee Banwayein",
+        proofSub: "Apne counter par Smart QR + NFC use kar rahe hain",
+        cardLbl: "TAP OR SCAN TO CONNECT",
+        cardShop: "AAPKI DUKAAN KA NAAM",
+        st1: "Instant Camera Scan",
+        st2: "Seedha Browser Me Khule",
+        st3: "Fast Setup & Delivery",
+        st4: "Zyada Google Reviews",
+        offerH2: "Ek QR + NFC Se Kya-Kya Milega?",
+        o1Title: "Direct WhatsApp & Call",
+        o1Desc: "Bina number save kiye customer 1-click me pre-filled message ke saath aapke WhatsApp par aa jayega.",
+        o2Title: "5-Star Google Reviews",
+        o2Desc: "Billing counter par tap ya scan karwayein — seedha aapke Google Review box me rating dekar local ranking badhayein.",
+        o3Title: "Live Offers & EMI Catalog",
+        o3Desc: "Chalta hua festival offer banner, products list, 0% EMI options aur live open/close timing ek hi page par.",
+        stackH2: "Apni Dukaan Ka Personalized QR + NFC System Banwayein.",
+        stackDesc: "Kaise kaam karta hai: (1) Counter par Acrylic QR + NFC Standee rakhein → (2) Customer phone tap ya scan karega → (3) Turant aapka branded Digital Card khul jayega.",
+        tElec: "📺 Electronics",
+        tSalon: "💇‍♂️ Salon",
+        tCafe: "🍕 Cafe / Food",
+        stackBtn: "Apna Card Create Karein",
+        l1Tag: "STEP 1 · COUNTER QR + NFC STANDEE",
+        l1Sub: "Tap NFC or Scan Camera (No App)",
+        l2Tag: "STEP 2 · 1-SECOND CONNECT",
+        l2Sub: "WhatsApp · Insta · Google Review",
+        l3Tag: "STEP 3 · LIVE CUSTOMER SCREEN",
+        l3Sub: "🟢 Open Now · Directions & Call",
+        prevBadge: "📱 LIVE MOBILE PREVIEW",
+        prevH2: "Kaisa Dikhega Aapka Digital QR Page?",
+        prevDesc: "Apni dukaan ka naam niche type karke turant dekhein ki QR scan ya NFC tap karne ke baad customer ke phone me aapka page kaisa khulega:",
+        prevInputLbl: "Apni Dukaan Ka Naam Likhein (Live Test):",
+        pf1: "Chalta Hua Offer Banner",
+        pf2: "1-Tap WhatsApp Chat",
+        pf3: "Google Review Button",
+        pf4: "Products & 0% EMI",
+        pf5: "Live Open/Close Status",
+        pf6: "Google Maps Directions",
+        priceH2: "Simple One-Time Packages",
+        p1Title: "Digital QR Link",
+        p1f1: "Custom Digital Visiting Card Page",
+        p1f2: "WhatsApp, Call, Insta & Google Review",
+        p1f3: "Print-Ready HD QR PDF",
+        bestTag: "MOST POPULAR",
+        p2Title: "Pro Page + QR & NFC Standee",
+        p2f1: "Custom Branded Page + Live Offers Banner",
+        p2f2: "Products Grid, EMI & Live Shop Timing",
+        p2f3: "1 Premium Counter Acrylic QR + NFC Standee",
+        p2f4: "2 Free Offer Updates Included",
+        p3Title: "Showroom VIP Pack",
+        p3f1: "Sabhi Pro Features + Logo Setup",
+        p3f2: "2 QR+NFC Standees + 5 NFC/QR Door Stickers",
+        p3f3: "1 Saal Tak Unlimited Offer Updates",
+        pickBtn: "Select Plan",
+        orderBtn: "Order Now →",
+        formH3: "Apna Smart QR + NFC Order Karein",
+        formSub: "Details bharein aur seedha WhatsApp par order confirm karein",
+        lblShop: "Dukaan / Business Ka Naam *",
+        lblName: "Aapka Naam *",
+        lblCity: "Sheher / Area *",
+        lblPlan: "Package Chunein",
+        subBtn: "💬 WhatsApp Par Order Bhejein",
+        dockBtn: "💬 WhatsApp Par Live Demo & Rate Poochein"
+      },
+      en: {
+        navWhy: "Why Us",
+        navHow: "How It Works",
+        navDemo: "Live Preview",
+        navPrice: "Pricing",
+        navBtn: "Order Now",
+        heroH1: 'Get a Smart <span class="circle-word">QR + NFC Standee<svg viewBox="0 0 240 74" fill="none"><ellipse cx="120" cy="37" rx="114" ry="30" stroke="#35d442" stroke-width="2.5" transform="rotate(-2 120 37)"/><path d="M16 54 C75 68 175 66 226 52" stroke="#35d442" stroke-width="2" stroke-linecap="round"/></svg></span> for Your Shop',
+        heroDesc: "Upgrade from paper visiting cards. Place one Smart Acrylic QR + NFC Standee on your counter — customers tap or scan once to connect with your WhatsApp, Google Reviews, Live Offers, and Location.",
+        heroCta: "Order Your QR + NFC Standee",
+        proofSub: "Businesses growing daily with Smart QR + NFC",
+        cardLbl: "TAP OR SCAN TO CONNECT",
+        cardShop: "YOUR BUSINESS NAME",
+        st1: "Instant Tap & Scan",
+        st2: "No App Required",
+        st3: "Fast Setup & Delivery",
+        st4: "More Google Reviews",
+        offerH2: "What do we offer?",
+        o1Title: "Direct WhatsApp & Call",
+        o1Desc: "Customers chat with you in 1 tap with pre-filled product messages without saving your number.",
+        o2Title: "5-Star Google Reviews",
+        o2Desc: "Let happy buyers tap or scan at checkout to drop a 5-star Google review and boost local Maps ranking.",
+        o3Title: "Live Offers & EMI Catalog",
+        o3Desc: "Showcase rotating festival offers, product grids, 0% EMI options, and live open/close shop status.",
+        stackH2: "Design your personalized QR + NFC system.",
+        stackDesc: "How it works: (1) Place the Acrylic QR + NFC Standee on your desk → (2) Customer taps NFC or scans with camera → (3) Your branded digital hub opens in 1 second.",
+        tElec: "📺 Electronics",
+        tSalon: "💇‍♂️ Salon",
+        tCafe: "🍕 Cafe / Food",
+        stackBtn: "Create New Card",
+        l1Tag: "STEP 1 · COUNTER QR + NFC STANDEE",
+        l1Sub: "Tap NFC or Scan Camera (No App)",
+        l2Tag: "STEP 2 · 1-SECOND CONNECT",
+        l2Sub: "WhatsApp · Insta · Google Review",
+        l3Tag: "STEP 3 · LIVE CUSTOMER SCREEN",
+        l3Sub: "🟢 Open Now · Directions & Call",
+        prevBadge: "📱 LIVE MOBILE PREVIEW",
+        prevH2: "How Will Your Digital QR Page Look?",
+        prevDesc: "Type your shop name below to preview the exact mobile page your customers see right after scanning the QR or tapping NFC:",
+        prevInputLbl: "Enter Your Shop Name (Live Test):",
+        pf1: "Live Festival Offer Banner",
+        pf2: "1-Tap WhatsApp Chat",
+        pf3: "Google Review Button",
+        pf4: "Products & 0% EMI",
+        pf5: "Live Open/Close Status",
+        pf6: "Google Maps Directions",
+        priceH2: "Simple One-Time Packages",
+        p1Title: "Digital QR Link",
+        p1f1: "Custom Digital Business Card Page",
+        p1f2: "WhatsApp, Call, Insta & Google Review",
+        p1f3: "Print-Ready HD QR PDF",
+        bestTag: "MOST POPULAR",
+        p2Title: "Pro Page + QR & NFC Standee",
+        p2f1: "Custom Branded Page + Live Offers Banner",
+        p2f2: "Products Grid, EMI & Live Shop Timing",
+        p2f3: "1 Premium Counter Acrylic QR + NFC Standee",
+        p2f4: "2 Free Offer Updates Included",
+        p3Title: "Showroom VIP Pack",
+        p3f1: "All Pro Features + Logo Setup",
+        p3f2: "2 QR+NFC Standees + 5 NFC/QR Door Stickers",
+        p3f3: "Unlimited Offer Updates for 1 Year",
+        pickBtn: "Select Plan",
+        orderBtn: "Order Now →",
+        formH3: "Order Your Smart QR + NFC Standee",
+        formSub: "Fill in your details to confirm your order directly on WhatsApp",
+        lblShop: "Shop / Business Name *",
+        lblName: "Your Name *",
+        lblCity: "City / Area *",
+        lblPlan: "Select Package",
+        subBtn: "💬 Send Order on WhatsApp",
+        dockBtn: "💬 Ask for Live Demo & Pricing on WhatsApp"
+      }
+    };
+
+    const DEMOS = {
+      electronics: {
+        avatar: "📺",
+        shop: "Gulmarg Electronics",
+        offer: "🪔 Diwali Offer: LED TV 25% Off",
+        products: "📺 TV · ❄️ AC · 💳 0% EMI",
+        tiles: ["📺 LED TV", "❄️ AC", "💳 0% EMI"]
+      },
+      salon: {
+        avatar: "💇‍♂️",
+        shop: "Aura Unisex Salon",
+        offer: "✨ Combo: Haircut + Facial @ ₹799",
+        products: "✂️ Haircut · 🧖‍♀️ Facial · 👰 Bridal",
+        tiles: ["✂️ Haircut", "🧖‍♀️ Facial", "👰 Bridal"]
+      },
+      cafe: {
+        avatar: "🍕",
+        shop: "Urban Tadka Cafe",
+        offer: "🎁 Buy 1 Get 1 Free Medium Pizza",
+        products: "🍕 Pizza · 🍔 Burgers · 🥤 Shakes",
+        tiles: ["🍕 Pizza", "🍔 Burger", "🥤 Shake"]
+      }
+    };
+
+    function waLink(msg) {
+      return "https://wa.me/" + AGENCY_WHATSAPP + "?text=" + encodeURIComponent(msg);
+    }
+
+    function applyLang(lang) {
+      const d = I18N[lang] || I18N.hi;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        const k = el.getAttribute("data-i18n-html");
+        if (d[k]) el.innerHTML = d[k];
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      });
+    }
+
+    function setNiche(key) {
+      const item = DEMOS[key];
+      if (!item) return;
+      document.getElementById("layerShopName").textContent = item.shop;
+      document.getElementById("layerOffer").textContent = item.offer;
+      document.getElementById("layerProducts").textContent = item.products;
+
+      // Sync with Live Phone Preview too
+      const pmAvatar = document.getElementById("pmAvatar");
+      const pmShopTitle = document.getElementById("pmShopTitle");
+      const pmOfferText = document.getElementById("pmOfferText");
+      const pmMiniGrid = document.getElementById("pmMiniGrid");
+      const liveShopInput = document.getElementById("liveShopInput");
+
+      if (pmAvatar) pmAvatar.textContent = item.avatar;
+      if (pmShopTitle) pmShopTitle.textContent = item.shop;
+      if (liveShopInput) liveShopInput.value = item.shop;
+      if (pmOfferText) pmOfferText.textContent = item.offer;
+      if (pmMiniGrid && item.tiles) {
+        pmMiniGrid.innerHTML = item.tiles.map(function (t) {
+          return '<div class="pm-tile">' + t + '</div>';
+        }).join("");
+      }
+
+      document.querySelectorAll(".demo-pill").forEach(function (p) {
+        p.classList.toggle("active", p.getAttribute("data-niche") === key);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const dockWa = document.getElementById("dockWa");
+      if (dockWa) {
+        dockWa.href = waLink("Namaste! Mujhe apni dukaan ke liye Smart QR + NFC Standee banwana hai.");
+      }
+
+      // Live Shop Name Input -> Phone Preview & Standee Sync
+      const liveShopInput = document.getElementById("liveShopInput");
+      const pmShopTitle = document.getElementById("pmShopTitle");
+      if (liveShopInput && pmShopTitle) {
+        liveShopInput.addEventListener("input", function () {
+          const val = liveShopInput.value.trim();
+          pmShopTitle.textContent = val || "Aapki Dukaan Ka Naam";
+        });
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang"));
+        });
+      });
+
+      document.querySelectorAll(".demo-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          setNiche(pill.getAttribute("data-niche"));
+        });
+      });
+
+      const inPlan = document.getElementById("inPlan");
+      const orderBox = document.getElementById("orderBox");
+      document.querySelectorAll(".select-plan").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const val = btn.getAttribute("data-plan");
+          if (inPlan && val) inPlan.value = val;
+          if (orderBox) orderBox.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const form = document.getElementById("qrOrderForm");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const shop = document.getElementById("inShop").value.trim();
+          const name = document.getElementById("inName").value.trim();
+          const city = document.getElementById("inCity").value.trim();
+          const plan = document.getElementById("inPlan").value;
+
+          const text =
+            "Namaste! Mujhe apni dukaan ke liye Smart QR Card order karna hai:\n\n" +
+            "🏪 Shop: " + shop + "\n" +
+            "👤 Name: " + name + "\n" +
+            "📍 City: " + city + "\n" +
+            "💎 Package: " + plan;
+
+          window.open(waLink(text), "_blank", "noopener,noreferrer");
+        });
+      }
+    });
+  </script>
 </body>
 </html>
